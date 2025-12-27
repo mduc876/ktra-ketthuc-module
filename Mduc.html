@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài kiểm tra kết thúc học phần</title>
+</head>
+<body>
+    <h1>Bài kiểm tra kết thúc học phần</h1>
+    
+    <hr>
+    
+    <h2>Câu 1: Tính trung bình cộng các số lẻ ở vị trí chẵn</h2>
+    
+    <div>
+        <p>Nhập mảng số nguyên gồm n phần tử (n ≤ 50), tính trung bình cộng các số lẻ ở vị trí chẵn (vị trí 0, 2, 4, ...).</p>
+    </div>
+    
+    <div>
+        <label for="n">Số phần tử n (≤ 50):</label>
+        <input type="number" id="n" min="1" max="50" value="6">
+        <button onclick="taoMang()">Tạo mảng</button>
+    </div>
+    
+    <br>
+    
+    <div id="mangNhap">
+    </div>
+    
+    <br>
+    
+    <div>
+        <button onclick="tinhTrungBinh()">Tính trung bình</button>
+        <button onclick="lamMoi()">Làm mới</button>
+    </div>
+    
+    <br>
+    
+    <div>
+        <p><strong>Mảng đã nhập:</strong> <span id="hienThiMang">[]</span></p>
+        <p><strong>Kết quả:</strong> <span id="ketQua1">Chưa tính</span></p>
+        <p><strong>Giải thích:</strong> <span id="giaiThich1"></span></p>
+    </div>
+    
+    <hr>
+    
+    <h2>Câu 2: Kiểm tra cặp số thân thiết</h2>
+    
+    <div>
+        <p>Kiểm tra hai số có phải là cặp số thân thiết hay không.</p>
+    </div>
+    
+    <div>
+        <label for="so1">Số thứ nhất:</label>
+        <input type="number" id="so1" min="1">
+        
+        <label for="so2">Số thứ hai:</label>
+        <input type="number" id="so2" min="1">
+        
+        <button onclick="kiemTraThanThiet()">Kiểm tra</button>
+    </div>
+    
+    <br>
+    
+    <div>
+        <p><strong>Kết quả:</strong> <span id="ketQua2">Chưa kiểm tra</span></p>
+        <p><strong>Giải thích:</strong> <span id="giaiThich2"></span></p>
+    </div>
+    
+    <hr>
+    
+    <h2>Câu 3: Quản lý sách</h2>
+    
+    <button onclick="moFormThemSach()">+ Thêm sách mới</button>
+    
+    <h3>Danh sách sách</h3>
+    <table id="bangSach" border="1" cellpadding="8" cellspacing="0" style="border-collapse: collapse; width: 100%;">
+        <thead>
+            <tr>
+                <th>Mã sách</th>
+                <th>Tên sách</th>
+                <th>Năm XB</th>
+                <th>Số quyển</th>
+                <th>Tình trạng</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody id="danhSachSach">
+        </tbody>
+    </table>
+    
+    <p id="thongBao"></p>
+
+    <div id="modalThemSach" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); z-index: 1000;">
+        <div style="background-color: white; margin: 50px auto; padding: 20px; width: 400px; border-radius: 5px;">
+            <h3>Thêm sách mới</h3>
+            
+            <div style="margin-bottom: 10px;">
+                <label>Mã sách (5 ký tự): </label>
+                <input type="text" id="maSach" maxlength="5" placeholder="Ví dụ: 10001" style="width: 100%;">
+                <div id="loiMaSach" style="color: red;"></div>
+            </div>
+            
+            <div style="margin-bottom: 10px;">
+                <label>Tên sách: </label>
+                <input type="text" id="tenSach" placeholder="Nhập tên sách" style="width: 100%;">
+                <div id="loiTenSach" style="color: red;"></div>
+            </div>
+            
+            <div style="margin-bottom: 10px;">
+                <label>Năm xuất bản (4 số): </label>
+                <input type="number" id="namXB" min="1000" max="9999" placeholder="Ví dụ: 2023" style="width: 100%;">
+                <div id="loiNamXB" style="color: red;"></div>
+            </div>
+            
+            <div style="margin-bottom: 10px;">
+                <label>Số quyển: </label>
+                <input type="number" id="soQuyen" min="0" value="1" style="width: 100%;">
+                <div id="loiSoQuyen" style="color: red;"></div>
+            </div>
+            
+            <div style="margin-top: 15px;">
+                <button onclick="themSach()">Thêm sách</button>
+                <button onclick="dongModal()" style="background-color: #ccc;">Hủy</button>
+            </div>
+        </div>
+    </div>
+    
+    <div>
+        <h3>Chú thích:</h3>
+        <p>- Vị trí trong mảng bắt đầu từ 0</p>
+        <p>- Cặp số thân thiết: mỗi số bằng tổng các ước thực sự của số kia</p>
+    </div>
+
+    <script>
+        // ========== CÂU 1 ==========
+        function taoMang() {
+            const nInput = document.getElementById("n");
+            const n = parseInt(nInput.value);
+            const mangNhap = document.getElementById("mangNhap");
+            if (isNaN(n) || n < 1 || n > 50) {
+                alert("Vui lòng nhập số phần tử từ 1 đến 50");
+                return;
+            }
+            mangNhap.innerHTML = "";
+            for (let i = 0; i < n; i++) {
+                const label = document.createElement("label");
+                label.textContent = "Phần tử " + i + ": ";
+                
+                const input = document.createElement("input");
+                input.type = "number";
+                input.id = "pt" + i;
+                input.value = Math.floor(Math.random() * 100) + 1;
+                input.style.marginRight = "10px";
+                
+                mangNhap.appendChild(label);
+                mangNhap.appendChild(input);
+                mangNhap.appendChild(document.createElement("br"));
+            }
+            
+            capNhatHienThiMang();
+        }
+        
+        function capNhatHienThiMang() {
+            const n = parseInt(document.getElementById("n").value);
+            const mang = [];
+            
+            for (let i = 0; i < n; i++) {
+                const input = document.getElementById("pt" + i);
+                if (input) {
+                    mang.push(parseInt(input.value) || 0);
+                }
+            }
+            
+            document.getElementById("hienThiMang").textContent = "[" + mang.join(", ") + "]";
+        }
+        
+        function tinhTrungBinh() {
+            const n = parseInt(document.getElementById("n").value);
+            const mang = [];
+            if (!document.getElementById("pt0")) {
+                alert("Vui lòng tạo mảng trước!");
+                return;
+            }
+            for (let i = 0; i < n; i++) {
+                const input = document.getElementById("pt" + i);
+                if (input) {
+                    const giaTri = parseInt(input.value);
+                    if (isNaN(giaTri)) {
+                        alert("Vui lòng nhập đầy đủ các số nguyên!");
+                        return;
+                    }
+                    mang.push(giaTri);
+                }
+            }
+            let tong = 0;
+            let dem = 0;
+            const cacSoDuocTinh = [];
+            
+            for (let i = 0; i < mang.length; i++) {
+                if (i % 2 === 0) {
+                    if (mang[i] % 2 !== 0) {
+                        tong += mang[i];
+                        dem++;
+                        cacSoDuocTinh.push({
+                            giaTri: mang[i],
+                            viTri: i
+                        });
+                    }
+                }
+            }
+            if (dem > 0) {
+                const trungBinh = tong / dem;
+                document.getElementById("ketQua1").textContent = trungBinh.toFixed(2);
+                const cacGiaTri = cacSoDuocTinh.map(item => item.giaTri);
+                const cacViTri = cacSoDuocTinh.map(item => item.viTri);
+                
+                document.getElementById("giaiThich1").innerHTML = 
+                    "Các số lẻ ở vị trí chẵn: " + cacGiaTri.join(", ") + 
+                    " (vị trí: " + cacViTri.join(", ") + ")<br>" +
+                    "Tổng: " + tong + ", Số lượng: " + dem + "<br>" +
+                    "Công thức: (" + cacGiaTri.join(" + ") + ") / " + dem + " = " + trungBinh.toFixed(2);
+            } else {
+                document.getElementById("ketQua1").textContent = "Không có số nào";
+                document.getElementById("giaiThich1").textContent = 
+                    "Không có số lẻ nào ở vị trí chẵn trong mảng";
+            }
+            
+            document.getElementById("hienThiMang").textContent = "[" + mang.join(", ") + "]";
+        }
+        
+        function lamMoi() {
+            const n = parseInt(document.getElementById("n").value);
+            
+            for (let i = 0; i < n; i++) {
+                const input = document.getElementById("pt" + i);
+                if (input) {
+                    input.value = "";
+                }
+            }
+            
+            document.getElementById("hienThiMang").textContent = "[]";
+            document.getElementById("ketQua1").textContent = "Chưa tính";
+            document.getElementById("giaiThich1").textContent = "";
+        }
+        
+        // ========== CÂU 2 ==========
+        function tongUocSo(so) {
+            let tong = 0;
+            for (let i = 1; i <= so / 2; i++) {
+                if (so % i === 0) {
+                    tong += i;
+                }
+            }
+            return tong;
+        }
+        
+        function kiemTraThanThiet() {
+            const so1Input = document.getElementById("so1");
+            const so2Input = document.getElementById("so2");
+            
+            const so1 = parseInt(so1Input.value);
+            const so2 = parseInt(so2Input.value);
+            if (isNaN(so1) || isNaN(so2) || so1 < 1 || so2 < 1) {
+                alert("Vui lòng nhập hai số nguyên dương hợp lệ!");
+                return;
+            }
+            const tongUoc1 = tongUocSo(so1);
+            const tongUoc2 = tongUocSo(so2);
+            const laThanThiet = (tongUoc1 === so2 && tongUoc2 === so1);
+            document.getElementById("ketQua2").textContent = laThanThiet ? "Có" : "Không";
+
+            document.getElementById("giaiThich2").innerHTML = 
+                "Tổng ước của " + so1 + " (trừ chính nó): " + tongUoc1 + "<br>" +
+                "Tổng ước của " + so2 + " (trừ chính nó): " + tongUoc2 + "<br>" +
+                (laThanThiet 
+                    ? so1 + " = tổng ước của " + so2 + " và " + so2 + " = tổng ước của " + so1
+                    : "Hai số không thỏa mãn điều kiện số thân thiết");
+        }
+
+        // ========== CÂU 3 ==========
+        let danhSachSach = [
+            {maSach: "10001", tenSach: "Lập trình JavaScript", namXB: 2023, soQuyen: 5, tinhTrang: true},
+            {maSach: "20012", tenSach: "HTML & CSS cơ bản", namXB: 2022, soQuyen: 0, tinhTrang: false},
+            {maSach: "30023", tenSach: "Python cho người mới", namXB: 2021, soQuyen: 3, tinhTrang: true}
+        ];
+
+        // Hiển thị danh sách ban đầu
+        hienThiDanhSach();
+
+        function moFormThemSach() {
+            document.getElementById('modalThemSach').style.display = "block";
+            document.getElementById('maSach').value = "";
+            document.getElementById('tenSach').value = "";
+            document.getElementById('namXB').value = "";
+            document.getElementById('soQuyen').value = "1";
+            document.getElementById('loiMaSach').innerHTML = "";
+            document.getElementById('loiTenSach').innerHTML = "";
+            document.getElementById('loiNamXB').innerHTML = "";
+            document.getElementById('loiSoQuyen').innerHTML = "";
+        }
+
+        function dongModal() {
+            document.getElementById('modalThemSach').style.display = "none";
+        }
+
+        function validateMaSach(ma) {
+            if (ma.length !== 5) return "Mã sách phải có 5 ký tự!";
+            if (ma[0] < '1' || ma[0] > '5') return "Ký tự đầu phải từ 1 đến 5!";
+            
+            for (let i = 1; i < 5; i++) {
+                if (ma[i] < '0' || ma[i] > '9') return "4 ký tự sau phải là số từ 0-9!";
+            }
+            
+            for (let sach of danhSachSach) {
+                if (sach.maSach === ma) return "Mã sách đã tồn tại!";
+            }
+            
+            return "";
+        }
+
+        function validateNamXB(nam) {
+            if (isNaN(nam)) return "Năm XB phải là số!";
+            if (nam < 1000 || nam > 9999) return "Năm XB phải có 4 chữ số!";
+            return "";
+        }
+
+        function themSach() {
+            let maSach = document.getElementById('maSach').value.trim();
+            let tenSach = document.getElementById('tenSach').value.trim();
+            let namXB = parseInt(document.getElementById('namXB').value);
+            let soQuyen = parseInt(document.getElementById('soQuyen').value);
+            
+            let loiMaSach = validateMaSach(maSach);
+            let loiTenSach = tenSach === "" ? "Tên sách không được để trống!" : "";
+            let loiNamXB = validateNamXB(namXB);
+            let loiSoQuyen = isNaN(soQuyen) || soQuyen < 0 ? "Số quyển không hợp lệ!" : "";
+            document.getElementById('loiMaSach').innerHTML = loiMaSach;
+            document.getElementById('loiTenSach').innerHTML = loiTenSach;
+            document.getElementById('loiNamXB').innerHTML = loiNamXB;
+            document.getElementById('loiSoQuyen').innerHTML = loiSoQuyen;
+            if (loiMaSach || loiTenSach || loiNamXB || loiSoQuyen) {
+                return;
+            }
+            let tinhTrang = soQuyen > 0;
+            danhSachSach.push({
+                maSach: maSach,
+                tenSach: tenSach,
+                namXB: namXB,
+                soQuyen: soQuyen,
+                tinhTrang: tinhTrang
+            });
+            dongModal();
+            hienThiDanhSach();
+            document.getElementById('thongBao').innerHTML = 
+                '<span style="color:green;">Đã thêm sách "' + tenSach + '" thành công!</span>';
+            setTimeout(() => {
+                document.getElementById('thongBao').innerHTML = "";
+            }, 3000);
+        }
+
+        function hienThiDanhSach() {
+            let html = "";
+            
+            for (let i = 0; i < danhSachSach.length; i++) {
+                let sach = danhSachSach[i];
+                
+                html += '<tr>';
+                html += '<td>' + sach.maSach + '</td>';
+                html += '<td>' + sach.tenSach + '</td>';
+                html += '<td>' + sach.namXB + '</td>';
+                html += '<td>' + sach.soQuyen + '</td>';
+                html += '<td>' + (sach.tinhTrang ? 'Có sẵn' : 'Hết sách') + '</td>';
+                html += '<td>';
+                html += '<button onclick="muonSach(' + i + ')" ' + (sach.soQuyen === 0 ? 'disabled' : '') + '>Mượn</button> ';
+                html += '<button onclick="traSach(' + i + ')">Trả</button> ';
+                html += '<button onclick="xoaSach(' + i + ')" style="background-color:#f44336;color:white;">Xóa</button>';
+                html += '</td>';
+                html += '</tr>';
+            }
+            
+            document.getElementById('danhSachSach').innerHTML = html;
+        }
+
+        function muonSach(index) {
+            if (danhSachSach[index].soQuyen > 0) {
+                danhSachSach[index].soQuyen--;
+                if (danhSachSach[index].soQuyen === 0) {
+                    danhSachSach[index].tinhTrang = false;
+                }
+                
+                hienThiDanhSach();
+                document.getElementById('thongBao').innerHTML = 
+                    '<span style="color:blue;">Đã mượn sách "' + danhSachSach[index].tenSach + '"!</span>';
+            }
+        }
+
+        function traSach(index) {
+            danhSachSach[index].soQuyen++;
+            danhSachSach[index].tinhTrang = true;
+            
+            hienThiDanhSach();
+            document.getElementById('thongBao').innerHTML = 
+                '<span style="color:blue;">Đã trả sách "' + danhSachSach[index].tenSach + '"!</span>';
+        }
+
+        function xoaSach(index) {
+            let tenSach = danhSachSach[index].tenSach;
+            if (confirm('Bạn có chắc muốn xóa sách "' + tenSach + '"?')) {
+                danhSachSach.splice(index, 1);
+                hienThiDanhSach();
+                document.getElementById('thongBao').innerHTML = 
+                    '<span style="color:orange;">Đã xóa sách "' + tenSach + '"!</span>';
+            }
+        }
+        window.onclick = function(event) {
+            let modal = document.getElementById('modalThemSach');
+            if (event.target == modal) {
+                dongModal();
+            }
+        }
+        window.onload = function() {
+            document.getElementById("n").value = 6;
+            taoMang();
+            document.getElementById("pt0").value = 1;
+            document.getElementById("pt1").value = 2;
+            document.getElementById("pt2").value = 3;
+            document.getElementById("pt3").value = 4;
+            document.getElementById("pt4").value = 6;
+            document.getElementById("pt5").value = 7;
+            
+            capNhatHienThiMang();
+            document.getElementById("so1").value = 220;
+            document.getElementById("so2").value = 284;
+            kiemTraThanThiet();
+            
+            hienThiDanhSach();
+        };
+    </script>
+</body>
+</html>
